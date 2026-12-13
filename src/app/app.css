@@ -1,0 +1,520 @@
+.app {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+
+.app__main {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+
+/*
+ * The view that opens fades in while sliding a little from the side of its tab, so changing
+ * views reads as moving along the tabs. Reduced motion turns it off (see base.css).
+ */
+.app__view {
+	--view-shift: 0px;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	animation: view-enter 260ms var(--ease) both;
+}
+
+.app__view[data-direction='forward'] {
+	--view-shift: 28px;
+}
+
+.app__view[data-direction='back'] {
+	--view-shift: -28px;
+}
+
+.app__view[data-direction='none'] {
+	animation: none;
+}
+
+@keyframes view-enter {
+	from {
+		opacity: 0;
+		transform: translateX(var(--view-shift));
+	}
+}
+
+/* Top bar */
+/*
+ * The groups keep their width and useFitTopBar compacts the bar step by step (data-compact) until
+ * they fit, so they never overlap. If even the last step does not fit, the bar scrolls.
+ */
+.topbar {
+	display: flex;
+	align-items: center;
+	--topbar-gap: var(--space-5);
+	gap: var(--topbar-gap);
+	height: var(--topbar-height);
+	flex: none;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scrollbar-width: thin;
+	padding: 0 var(--space-3) 0 var(--space-4);
+	background: var(--color-chrome);
+	border-bottom: 1px solid var(--color-line);
+}
+
+.topbar__brand {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+/* Steps of useFitTopBar; each one keeps what the earlier steps hid. */
+.topbar:is([data-compact='1'], [data-compact='2']) .topbar__subtitle,
+.topbar:is([data-compact='2'], [data-compact='3'], [data-compact='4'], [data-compact='5'], [data-compact='6'])
+	.topbar__language
+	.select__value,
+.topbar:is([data-compact='3'], [data-compact='4'], [data-compact='5'], [data-compact='6']) .topbar__brand-text,
+.topbar:is([data-compact='4'], [data-compact='5'], [data-compact='6']) .view-tabs__label,
+.topbar:is([data-compact='5'], [data-compact='6']) .topbar__language :is(.select__badge, .select__chevron),
+.topbar[data-compact='6'] .topbar__brand {
+	display: none;
+}
+
+.topbar:is([data-compact='3'], [data-compact='4']) {
+	--topbar-gap: var(--space-3);
+}
+
+/* Phone widths: everything closer together, and smaller buttons in the last step. */
+.topbar:is([data-compact='5'], [data-compact='6']) {
+	--topbar-gap: var(--space-2);
+	padding-inline: var(--space-2);
+}
+
+.topbar[data-compact='6'] {
+	--topbar-gap: var(--space-1);
+}
+
+.topbar:is([data-compact='5'], [data-compact='6']) :is(.topbar__actions, .view-tabs) {
+	gap: 0;
+}
+
+.topbar:is([data-compact='5'], [data-compact='6']) .view-tabs__tab {
+	padding-inline: var(--space-2);
+}
+
+.topbar:is([data-compact='5'], [data-compact='6']) :is(.topbar__history, .topbar__language) {
+	margin-right: var(--space-1);
+	padding-right: var(--space-1);
+}
+
+.topbar[data-compact='6'] .icon-button {
+	width: 28px;
+	height: 28px;
+}
+
+.topbar[data-compact='6'] .view-tabs__tab {
+	padding-inline: 6px;
+}
+
+.topbar[data-compact='6'] .topbar__language {
+	margin-right: 0;
+	padding-inline: 6px;
+}
+
+.topbar[data-compact='6'] .topbar__history {
+	margin-right: 2px;
+	padding-right: 2px;
+}
+
+.topbar__logo {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	color: var(--color-on-blueprint);
+	background: var(--color-blueprint);
+	border-radius: var(--radius-md);
+	--icon-fill: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.topbar__logo .icon__data {
+	fill: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.topbar__title {
+	font-size: var(--text-md);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+
+.topbar__subtitle {
+	font-size: var(--text-xs);
+	color: var(--color-ink-muted);
+	white-space: nowrap;
+}
+
+.topbar__actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--space-1);
+	margin-left: auto;
+}
+
+.topbar__language {
+	margin-right: var(--space-2);
+}
+
+.topbar__history {
+	display: flex;
+	gap: var(--space-1);
+	margin-right: var(--space-2);
+	padding-right: var(--space-3);
+	border-right: 1px solid var(--color-line);
+}
+
+.view-tabs {
+	display: flex;
+	flex: none;
+	align-self: stretch;
+	gap: var(--space-1);
+}
+
+.view-tabs__tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: 0 var(--space-3);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	color: var(--color-ink-muted);
+	background: none;
+	border: 0;
+	cursor: pointer;
+	transition: color var(--duration) var(--ease);
+}
+
+.view-tabs__tab::after {
+	content: '';
+	position: absolute;
+	right: var(--space-2);
+	bottom: 0;
+	left: var(--space-2);
+	height: 3px;
+	border-radius: 3px 3px 0 0;
+	background: transparent;
+	transition: background-color var(--duration) var(--ease);
+}
+
+.view-tabs__tab:hover {
+	color: var(--color-ink);
+}
+
+.view-tabs__tab[aria-selected='true'] {
+	color: var(--color-ink);
+	font-weight: 650;
+}
+
+.view-tabs__tab[aria-selected='true'] .view-tabs__icon {
+	color: var(--color-blueprint);
+	--icon-fill: var(--color-blueprint-soft);
+}
+
+.view-tabs__tab[aria-selected='true']::after {
+	background: var(--color-blueprint);
+}
+
+.view-tabs__tab:focus-visible {
+	outline-offset: -4px;
+}
+
+/* Editor layout: sidebar, canvas and inspector */
+/* Positioned for the tabs that show and hide the panels (panel-tab.css). */
+.editor {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+}
+
+.flow-canvas {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+/* Component palette */
+/* Every row is as tall as the tallest one, and each button fills its cell, so all items match. */
+.palette {
+	display: grid;
+	/* Always three columns, at any width of the panel; long names break with a hyphen. */
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	gap: var(--space-2);
+	list-style: none;
+}
+
+.palette > li {
+	display: flex;
+}
+
+.palette__item:disabled {
+	cursor: not-allowed;
+	opacity: 0.45;
+}
+
+.palette__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: var(--space-1);
+	width: 100%;
+	padding: var(--space-2) var(--space-1);
+	font-size: var(--text-xs);
+	color: var(--color-ink);
+	background: var(--canvas-paper);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	cursor: grab;
+	transition:
+		border-color var(--duration) var(--ease),
+		background-color var(--duration) var(--ease);
+}
+
+.palette__item:hover {
+	border-color: var(--color-blueprint);
+	background: var(--color-blueprint-soft);
+}
+
+.palette__icon {
+	color: var(--color-ink-muted);
+	transition: color var(--duration) var(--ease);
+	--icon-fill: var(--node-fill);
+}
+
+.palette__item:hover .palette__icon {
+	color: var(--color-blueprint);
+	--icon-fill: var(--color-surface);
+}
+
+.palette__item:active {
+	cursor: grabbing;
+}
+
+/* Long names, such as Multiplexeur, break with a hyphen of the interface language. */
+.palette__label {
+	max-width: 100%;
+	line-height: 1.2;
+	text-align: center;
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
+/* Minimap */
+/* Help dialog */
+/* Long help texts read as a column: justified, with hyphenation in the interface language. */
+.help {
+	display: grid;
+	gap: var(--space-3);
+	text-align: justify;
+	hyphens: auto;
+}
+
+.help__section {
+	margin-top: var(--space-2);
+}
+
+.help__heading {
+	margin-bottom: var(--space-2);
+	font-size: var(--text-md);
+	font-weight: 650;
+}
+
+.help__list {
+	display: grid;
+	gap: var(--space-1);
+	padding-left: var(--space-5);
+}
+
+/* The user guide opens the dialog, as its most complete answer. */
+.help__guide {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	color: var(--color-ink);
+	text-align: left;
+	text-decoration: none;
+	background: var(--color-blueprint-soft);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-lg);
+	transition:
+		border-color var(--duration) var(--ease),
+		box-shadow var(--duration) var(--ease);
+}
+
+.help__guide:hover {
+	border-color: var(--color-blueprint);
+	box-shadow: 0 0 0 3px var(--color-blueprint-soft);
+}
+
+.help__guide-icon {
+	flex: none;
+	width: 34px;
+	height: 34px;
+	color: var(--color-blueprint);
+	stroke-width: 1.5;
+}
+
+.help__guide-title {
+	display: block;
+	font-size: var(--text-lg);
+	font-weight: 650;
+	color: var(--color-blueprint);
+}
+
+.help__guide-hint {
+	display: block;
+	font-size: var(--text-sm);
+	color: var(--color-ink-muted);
+}
+
+.shortcut-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+	text-align: left;
+}
+
+.shortcut-table th,
+.shortcut-table td {
+	padding: var(--space-2) 0;
+	vertical-align: middle;
+	border-top: 1px solid var(--color-line);
+}
+
+.shortcut-table th {
+	width: 48%;
+	padding-right: var(--space-3);
+	font-weight: inherit;
+}
+
+/* Toasts */
+.toaster {
+	position: fixed;
+	bottom: var(--space-5);
+	left: 50%;
+	z-index: 20;
+	display: grid;
+	gap: var(--space-2);
+	transform: translateX(-50%);
+}
+
+.toast {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+	font-size: var(--text-sm);
+	color: var(--color-ink);
+	background: var(--color-surface);
+	border: 1px solid var(--color-line);
+	border-left: 4px solid var(--color-blueprint);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-overlay);
+	animation: toast-in 180ms var(--ease);
+}
+
+.toast--success {
+	border-left-color: var(--color-success);
+}
+
+.toast--error {
+	border-left-color: var(--color-fault);
+}
+
+.toast__close {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	color: var(--color-ink-muted);
+	background: none;
+	border: 0;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+
+.toast__close svg {
+	width: 14px;
+	height: 14px;
+}
+
+@keyframes toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+/* Narrow screens: the panels shrink (the top bar compacts itself, see useFitTopBar). */
+@media (max-width: 1100px) {
+	:root {
+		--sidebar-width: 208px;
+		--inspector-width: 280px;
+	}
+}
+
+/*
+ * Narrow screens (NARROW_LAYOUT_QUERY in uiStore.ts): the side panels float over the canvas, which
+ * keeps the whole width, and slide in from their edge when their tab opens them.
+ */
+@media (max-width: 820px) {
+	.editor {
+		--sidebar-width: 264px;
+	}
+
+	.sidebar,
+	.inspector {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		z-index: 20;
+		max-width: calc(100% - 48px);
+		box-shadow: var(--shadow-overlay);
+	}
+
+	.sidebar {
+		left: 0;
+	}
+
+	.inspector {
+		right: 0;
+	}
+
+	.sidebar--closed {
+		margin: 0;
+		transform: translateX(-100%);
+	}
+
+	.inspector--closed {
+		margin: 0;
+		transform: translateX(100%);
+	}
+
+	/* The minimap would cover a large part of a small canvas. */
+	.react-flow__minimap,
+	.canvas-settings__minimap {
+		display: none;
+	}
+}

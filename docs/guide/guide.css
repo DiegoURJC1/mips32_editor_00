@@ -1,0 +1,380 @@
+/*
+ * Print styles of the user guides, the same for every language (the page is built by template.ts).
+ * They follow the app: Noto Sans, blueprint blue for data and orange for control signals. Keycaps
+ * and icons use the app's own stylesheets, linked before this one.
+ */
+@font-face {
+	font-family: 'Noto Sans Guide';
+	font-style: normal;
+	font-weight: 100 900;
+	src: url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2')
+		format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+		U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Noto Sans Guide';
+	font-style: normal;
+	font-weight: 100 900;
+	src: url('../../node_modules/@fontsource-variable/noto-sans/files/noto-sans-latin-ext-wght-normal.woff2')
+		format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+		U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+	--ink: #14213d;
+	--muted: #51608a;
+	--line: #bccbf2;
+	--blueprint: #2f5bd3;
+	--blueprint-soft: #e8eeff;
+	--signal: #c66f00;
+	--signal-soft: #fff3e2;
+	--paper: #ffffff;
+	--dots: #c9d6f7;
+	--mono: 'Cascadia Mono', Consolas, 'SF Mono', ui-monospace, monospace;
+}
+
+@page {
+	size: A4;
+	margin: 20mm 0 18mm;
+}
+
+@page :first {
+	margin: 0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: 'Noto Sans Guide', 'Segoe UI', sans-serif;
+	font-size: 10pt;
+	line-height: 1.55;
+	color: var(--ink);
+	background: var(--paper);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+body {
+	margin: 0;
+}
+
+/* Cover: the dotted grid of the canvas, the logo and the datapath. */
+.cover {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 297mm;
+	padding: 34mm 24mm 18mm;
+	background-color: #f5f8ff;
+	background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+	background-size: 5mm 5mm;
+	break-after: page;
+}
+
+.cover__logo {
+	width: 22mm;
+	height: 22mm;
+}
+
+.cover__title {
+	margin: 9mm 0 0;
+	font-size: 40pt;
+	font-weight: 750;
+	line-height: 1;
+	letter-spacing: -0.02em;
+}
+
+.cover__kind {
+	margin: 3mm 0 0;
+	font-size: 17pt;
+	font-weight: 450;
+	color: var(--blueprint);
+}
+
+.cover__goal {
+	max-width: 132mm;
+	margin: 10mm 0 0;
+	font-size: 11pt;
+	line-height: 1.6;
+}
+
+.cover__figure {
+	margin: auto 0 0;
+}
+
+.cover__figure img {
+	display: block;
+	width: 100%;
+	border: 0.3mm solid var(--line);
+	border-radius: 2mm;
+	box-shadow: 0 1.5mm 5mm rgb(20 33 61 / 0.12);
+}
+
+/* Shown in languages translated automatically. */
+.cover__machine {
+	display: flex;
+	align-items: center;
+	gap: 3mm;
+	max-width: 132mm;
+	margin: 6mm 0 0;
+	padding: 2.5mm 4mm;
+	font-size: 9pt;
+	color: var(--ink);
+	background: var(--signal-soft);
+	border-left: 0.8mm solid var(--signal);
+	border-radius: 0 1.5mm 1.5mm 0;
+}
+
+.cover__machine-icon {
+	flex: none;
+	width: 7mm;
+	height: 7mm;
+	color: var(--signal);
+}
+
+.cover__credits {
+	margin: 8mm 0 0;
+	font-size: 8.5pt;
+	color: var(--muted);
+}
+
+/* Body */
+main {
+	padding: 0 24mm;
+}
+
+h2 {
+	display: flex;
+	align-items: center;
+	gap: 3.5mm;
+	margin: 0 0 4mm;
+	font-size: 17pt;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+	break-after: avoid;
+}
+
+/*
+ * Section numbers look like the state numbers of the diagram. They are generated content, so the
+ * bookmarks of the PDF show the bare titles.
+ */
+h2::before {
+	content: attr(data-number);
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 9mm;
+	height: 9mm;
+	font-size: 11pt;
+	font-weight: 700;
+	color: #fff;
+	background: var(--blueprint);
+	border-radius: 50%;
+}
+
+h3 {
+	margin: 6mm 0 1.5mm;
+	font-size: 11.5pt;
+	font-weight: 650;
+	break-after: avoid;
+}
+
+section {
+	margin-bottom: 9mm;
+}
+
+section.page {
+	break-before: page;
+}
+
+section.keep {
+	break-inside: avoid;
+}
+
+p {
+	margin: 0 0 2.5mm;
+	max-width: 150mm;
+}
+
+ul,
+ol {
+	margin: 0 0 3mm;
+	padding-left: 5mm;
+	max-width: 150mm;
+}
+
+li {
+	margin-bottom: 1.2mm;
+}
+
+li::marker {
+	color: var(--blueprint);
+}
+
+strong {
+	font-weight: 650;
+}
+
+code,
+.signal {
+	font-family: var(--mono);
+	font-size: 0.92em;
+}
+
+.signal {
+	color: var(--signal);
+}
+
+/* Keycaps in running text stay within the line. */
+p .keycap,
+li .keycap {
+	height: 1.7em;
+	vertical-align: -0.2em;
+}
+
+figure {
+	margin: 3mm 0 5mm;
+	break-inside: avoid;
+}
+
+figure img {
+	display: block;
+	max-width: 100%;
+	border: 0.3mm solid var(--line);
+	border-radius: 1.5mm;
+}
+
+figcaption {
+	margin-top: 1.8mm;
+	font-size: 8.5pt;
+	color: var(--muted);
+}
+
+/* Text beside a narrow figure (inspector panels, crops). */
+.aside {
+	display: grid;
+	grid-template-columns: 1fr 52mm;
+	gap: 7mm;
+	align-items: start;
+	break-inside: avoid;
+}
+
+.aside figure {
+	margin-top: 1mm;
+}
+
+.aside--wide {
+	grid-template-columns: 1fr 74mm;
+}
+
+/* Long panels, such as the list of control signals. */
+.aside--tall {
+	grid-template-columns: 1fr 46mm;
+}
+
+/* Short lists stay on one page. */
+ul.keep {
+	break-inside: avoid;
+}
+
+/* Legend of the numbered markers drawn on the interface screenshot. */
+.legend {
+	columns: 2;
+	column-gap: 8mm;
+	max-width: none;
+	padding-left: 0;
+	list-style: none;
+	counter-reset: legend;
+}
+
+.legend li {
+	position: relative;
+	padding-left: 7mm;
+	break-inside: avoid;
+	counter-increment: legend;
+}
+
+.legend li::before {
+	content: counter(legend);
+	position: absolute;
+	top: 0.4mm;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 4.6mm;
+	height: 4.6mm;
+	font-size: 7pt;
+	font-weight: 700;
+	color: #fff;
+	background: var(--signal);
+	border-radius: 50%;
+}
+
+/* Notes: blue for tips, orange for things about control signals. */
+.note {
+	margin: 3mm 0 4mm;
+	padding: 2.5mm 4mm;
+	max-width: 150mm;
+	background: var(--blueprint-soft);
+	border-left: 0.8mm solid var(--blueprint);
+	border-radius: 0 1.5mm 1.5mm 0;
+	break-inside: avoid;
+}
+
+.note--control {
+	background: var(--signal-soft);
+	border-left-color: var(--signal);
+}
+
+.note p:last-child {
+	margin-bottom: 0;
+}
+
+/* Keyboard shortcuts */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 9.5pt;
+}
+
+th,
+td {
+	padding: 1.8mm 2.5mm;
+	text-align: left;
+	vertical-align: top;
+	border-bottom: 0.25mm solid var(--line);
+}
+
+th {
+	font-weight: 650;
+	color: var(--muted);
+}
+
+td {
+	vertical-align: middle;
+}
+
+td:first-child {
+	width: 82mm;
+}
+
+.shortcuts__mac {
+	margin-top: 4mm;
+}
+
+tr {
+	break-inside: avoid;
+}
+
+/* Keycaps use the font of the guide rather than the one of the app. */
+.keycap {
+	font-family: inherit;
+}

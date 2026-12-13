@@ -1,0 +1,64 @@
+.schematic--mux .schematic__label {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	padding: 0;
+	font-size: var(--text-xs);
+	letter-spacing: 0.04em;
+	color: var(--color-ink-muted);
+}
+
+/* With an odd number of inputs the middle one sits at the center, so the name moves down into
+   the gap below it (inputs are 40px apart). */
+.schematic--mux-odd .schematic__label {
+	transform: translateY(20px) rotate(180deg);
+}
+
+.schematic--mux-sideways .schematic__label {
+	writing-mode: horizontal-tb;
+	transform: none;
+}
+
+.schematic--control .schematic__label {
+	font-weight: 600;
+}
+
+.schematic--registerFile .schematic__label {
+	padding-top: var(--space-3);
+}
+
+.schematic--memory .schematic__label,
+.schematic--instructionRegister .schematic__label {
+	padding-bottom: var(--space-3);
+}
+
+.schematic--memoryDataRegister .schematic__label {
+	font-size: var(--text-xs);
+}
+
+.schematic--signExtend .schematic__label,
+.schematic--shiftLeft2 .schematic__label,
+.schematic--jumpShiftLeft2 .schematic__label,
+.schematic--aluControl .schematic__label {
+	font-size: var(--text-xs);
+	padding: var(--space-1);
+}
+
+.schematic--aluOut .schematic__label {
+	font-size: var(--text-xs);
+	padding: 0;
+}
+
+.schematic--constant {
+	border-radius: var(--radius-sm);
+	outline-style: dashed;
+}
+
+.schematic__value {
+	font-size: var(--text-sm);
+	font-weight: 600;
+}
+
+.schematic-svg--alu .schematic-svg__label {
+	transform: translateX(8px);
+	font-weight: 600;
+}

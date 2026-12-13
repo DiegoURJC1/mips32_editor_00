@@ -1,0 +1,97 @@
+.react-flow__edge-path.wire {
+	stroke: var(--wire);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	transition:
+		stroke-width var(--duration) var(--ease),
+		stroke var(--duration) var(--ease);
+}
+
+.react-flow__edge-path.wire--control {
+	stroke: var(--color-signal);
+}
+
+.react-flow__edge-path.wire--mismatch {
+	stroke: var(--color-fault);
+}
+
+/* Highlighted state (see stateActivity.ts): what is used stands out, the rest fades. */
+.react-flow__edge-path.wire--active {
+	stroke-width: 3.5;
+}
+
+.react-flow__edge-path.wire--idle,
+.wire-point.wire--idle {
+	opacity: 0.25;
+}
+
+.react-flow__edge-path.wire--selected {
+	stroke-width: 3.5;
+	filter: drop-shadow(0 0 3px var(--color-blueprint-soft));
+}
+
+.react-flow__edge:hover .react-flow__edge-path.wire {
+	stroke-width: 3;
+}
+
+.wire-point {
+	fill: var(--canvas-paper);
+	stroke: var(--wire);
+	stroke-width: 1.5;
+	stroke-opacity: 0.55;
+	cursor: grab;
+	pointer-events: all;
+}
+
+.wire-point.wire--control {
+	stroke: var(--color-signal);
+}
+
+.wire-point--active {
+	fill: var(--wire);
+	stroke-opacity: 1;
+}
+
+.wire-point--active.wire--control {
+	fill: var(--color-signal);
+}
+
+.wire-point--selected,
+.wire-point--selected.wire--control {
+	fill: var(--color-blueprint);
+	stroke: var(--canvas-paper);
+	stroke-width: 2;
+	stroke-opacity: 1;
+}
+
+.wire-point:hover {
+	stroke-opacity: 1;
+	stroke-width: 2.5;
+}
+
+.wire-point:focus-visible {
+	outline: none;
+	stroke: var(--color-blueprint);
+	stroke-width: 3;
+}
+
+.wire-connection-line {
+	stroke: var(--color-blueprint);
+	stroke-width: 2;
+}
+
+.wire-connection-line--invalid {
+	stroke: var(--color-fault);
+	stroke-dasharray: 6 4;
+}
+
+.wire-marker-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.wire-marker-defs__arrow {
+	fill: var(--wire);
+}

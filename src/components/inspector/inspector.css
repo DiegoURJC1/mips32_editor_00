@@ -1,0 +1,219 @@
+.inspector {
+	display: flex;
+	flex-direction: column;
+	width: var(--inspector-width);
+	flex: none;
+	min-height: 0;
+	background: var(--color-surface);
+	border-left: 1px solid var(--color-line);
+	animation: inspector-in 160ms var(--ease);
+}
+
+/* A closed inspector slides out of the window, like the side panel. */
+.inspector {
+	transition:
+		margin var(--panel-duration) var(--ease),
+		transform var(--panel-duration) var(--ease),
+		visibility 0s;
+}
+
+.inspector--closed {
+	margin-inline-end: calc(var(--inspector-width) * -1);
+	visibility: hidden;
+	transition:
+		margin var(--panel-duration) var(--ease),
+		transform var(--panel-duration) var(--ease),
+		visibility 0s var(--panel-duration);
+}
+
+@keyframes inspector-in {
+	from {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+}
+
+.inspector__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding: var(--space-4) var(--space-3) var(--space-3) var(--space-4);
+	border-bottom: 1px solid var(--color-line);
+}
+
+.inspector__title {
+	font-size: var(--text-lg);
+	font-weight: 650;
+	line-height: 1.25;
+}
+
+.inspector__subtitle {
+	margin-top: 2px;
+	font-size: var(--text-sm);
+	color: var(--color-ink-muted);
+}
+
+.inspector__body {
+	flex: 1;
+	overflow-y: auto;
+}
+
+.inspector__section {
+	display: grid;
+	gap: var(--space-2);
+	padding: var(--space-4);
+}
+
+.inspector__section + .inspector__section {
+	border-top: 1px solid var(--color-line);
+}
+
+.inspector__heading {
+	font-size: var(--text-sm);
+	font-weight: 650;
+}
+
+.inspector__hint {
+	font-size: var(--text-xs);
+	color: var(--color-ink-muted);
+}
+
+.inspector__footer {
+	display: grid;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-4);
+	border-top: 1px solid var(--color-line);
+}
+
+.inspector__note {
+	font-size: var(--text-xs);
+	color: var(--color-ink-muted);
+}
+
+.bits-input {
+	width: 56px;
+	text-align: right;
+}
+
+/* Lists of ports, wires and signals. */
+.data-list {
+	display: grid;
+	list-style: none;
+}
+
+.data-list__item {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	column-gap: var(--space-2);
+	min-height: 32px;
+	padding: var(--space-1) 0;
+	font-size: var(--text-sm);
+}
+
+.data-list__item + .data-list__item {
+	border-top: 1px dashed var(--color-line);
+}
+
+.data-list__name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.data-list__meta {
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	color: var(--color-ink-muted);
+}
+
+.data-list__status {
+	grid-column: 1 / -1;
+	font-size: var(--text-xs);
+	color: var(--color-ink-muted);
+}
+
+.data-list__item--mismatch .data-list__status,
+.data-list__item--unconnected .data-list__status {
+	color: var(--color-fault);
+}
+
+.data-list__item--control .data-list__name::before {
+	content: '';
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	margin-right: var(--space-2);
+	vertical-align: 1px;
+	border-radius: 50%;
+	background: var(--color-signal);
+}
+
+.data-list__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+
+.data-list__empty {
+	font-size: var(--text-sm);
+	color: var(--color-ink-muted);
+}
+
+.stepper {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.stepper__value {
+	min-width: 2ch;
+	font-size: var(--text-md);
+	font-weight: 600;
+	text-align: center;
+}
+
+.signal-form {
+	display: grid;
+	grid-template-columns: 1fr 56px auto;
+	gap: var(--space-2);
+	align-items: start;
+}
+
+.signal-form .field__message {
+	grid-column: 1 / -1;
+}
+
+.state-outputs {
+	display: grid;
+	gap: 2px;
+	list-style: none;
+	font-family: var(--font-mono);
+	font-size: var(--text-sm);
+}
+
+.state-outputs__item--incomplete {
+	color: var(--color-fault);
+}
+
+.wire-ends {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--space-1) var(--space-3);
+	margin: 0 0 var(--space-2);
+	font-size: var(--text-sm);
+}
+
+.wire-ends dt {
+	color: var(--color-ink-muted);
+}
+
+.wire-ends dd {
+	margin: 0;
+}
+
+.inspector__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}

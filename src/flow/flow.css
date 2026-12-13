@@ -1,0 +1,368 @@
+/* React Flow theming: map the library variables to the editor tokens. */
+.react-flow {
+	--xy-background-color: var(--canvas-paper);
+	--xy-background-pattern-color: var(--canvas-grid);
+	--xy-node-color: var(--node-ink);
+	--xy-node-background-color: transparent;
+	--xy-node-border: none;
+	--xy-node-boxshadow-selected: none;
+	--xy-handle-background-color: var(--port-fill);
+	--xy-handle-border-color: var(--canvas-paper);
+	--xy-edge-stroke: var(--wire);
+	--xy-connectionline-stroke: var(--color-blueprint);
+	--xy-minimap-background-color: var(--color-surface);
+	--xy-minimap-mask-background-color: color-mix(in srgb, var(--color-paper) 70%, transparent);
+	--xy-minimap-node-background-color: var(--node-stroke);
+	--xy-controls-button-background-color: var(--color-surface);
+	--xy-controls-button-background-color-hover: var(--color-surface-sunken);
+	--xy-controls-button-color: var(--color-ink);
+	--xy-controls-button-color-hover: var(--color-blueprint);
+	--xy-controls-button-border-color: var(--color-line);
+	--xy-controls-box-shadow: none;
+	--xy-selection-background-color: color-mix(in srgb, var(--color-blueprint) 10%, transparent);
+	--xy-selection-border: 1px dashed var(--color-blueprint);
+
+	font-family: var(--font-sans);
+}
+
+.react-flow__node {
+	color: var(--node-ink);
+	font-size: var(--text-sm);
+}
+
+/* Zoom, fit and export buttons (CanvasToolbar). */
+.canvas-toolbar {
+	display: flex;
+	align-items: stretch;
+	background: var(--color-surface);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.canvas-toolbar__button {
+	display: grid;
+	place-items: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 var(--space-1);
+	color: var(--color-ink);
+	background: transparent;
+	border: 0;
+	cursor: pointer;
+	transition:
+		background-color var(--duration) var(--ease),
+		color var(--duration) var(--ease);
+}
+
+.canvas-toolbar__button + .canvas-toolbar__button {
+	border-inline-start: 1px solid var(--color-line);
+}
+
+.canvas-toolbar__button:hover {
+	color: var(--color-blueprint);
+	background: var(--color-surface-sunken);
+}
+
+.canvas-toolbar__button:focus-visible {
+	outline: 2px solid var(--color-blueprint);
+	outline-offset: -2px;
+}
+
+.canvas-toolbar__button svg {
+	width: 16px;
+	height: 16px;
+}
+
+.canvas-toolbar__zoom {
+	min-width: 56px;
+	font-size: var(--text-xs);
+}
+
+.canvas-toolbar__separator {
+	width: 3px;
+	background: var(--color-line);
+}
+
+.canvas-toolbar__separator + .canvas-toolbar__button {
+	border-inline-start: 0;
+}
+
+/* The top left corner holds the side panel's tab (panel-tab.css), so the lock notice goes after it. */
+.flow-canvas .react-flow__panel.top.left {
+	left: calc(34px + var(--space-2));
+}
+
+/* Shown while the canvas is locked; clicking it unlocks the canvas. */
+.canvas-lock {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	height: 30px;
+	padding: 0 var(--space-3);
+	font: inherit;
+	font-size: var(--text-xs);
+	font-weight: 600;
+	color: var(--color-signal);
+	background: var(--color-signal-soft);
+	border: 1px solid var(--color-signal);
+	border-radius: var(--radius-pill);
+	cursor: pointer;
+}
+
+.canvas-lock svg {
+	width: 14px;
+	height: 14px;
+}
+
+.flow-canvas--locked .react-flow__node {
+	cursor: default;
+}
+
+.react-flow__minimap {
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+/* Minimap silhouettes (see the `minimapNode` components of each diagram). */
+.minimap-node {
+	fill: var(--node-stroke);
+	stroke: none;
+}
+
+.minimap-node--control {
+	fill: var(--color-signal);
+}
+
+.minimap-node--constant {
+	fill-opacity: 0.5;
+}
+
+.minimap-node--badge,
+.minimap-node--selected {
+	fill: var(--color-blueprint);
+}
+
+.minimap-node--svg .shape {
+	fill: inherit;
+	stroke: none;
+}
+
+.minimap-node--svg .shape-line {
+	fill: none;
+	stroke: var(--node-stroke);
+	stroke-width: 1px;
+	vector-effect: non-scaling-stroke;
+}
+
+/* Ports */
+.port.react-flow__handle {
+	width: 9px;
+	height: 9px;
+	min-width: 0;
+	min-height: 0;
+	border: 2px solid var(--canvas-paper);
+	background: var(--port-fill);
+}
+
+.port--control.react-flow__handle {
+	background: var(--color-signal);
+}
+
+.port--mismatch.react-flow__handle,
+.port--unconnected.react-flow__handle {
+	background: var(--color-fault);
+}
+
+.port.react-flow__handle.connectingto,
+.port.react-flow__handle.valid {
+	background: var(--color-blueprint);
+	transform-origin: center;
+}
+
+.port__label {
+	position: absolute;
+	top: 50%;
+	width: max-content;
+	max-width: 110px;
+	font-size: var(--text-xs);
+	line-height: 1.2;
+	white-space: pre-line;
+	color: var(--node-ink);
+	pointer-events: none;
+}
+
+.port__bits {
+	margin-inline-start: 3px;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	color: var(--color-ink-muted);
+}
+
+.port--mismatch .port__bits,
+.port--unconnected .port__bits {
+	color: var(--color-fault);
+	font-weight: 600;
+}
+
+/* Value of a control output in the highlighted state. */
+.port__value {
+	margin-inline-start: 3px;
+	padding: 0 3px;
+	font-family: var(--font-mono);
+	font-size: 0.625rem;
+	font-weight: 700;
+	color: var(--color-signal);
+	background: var(--color-signal-soft);
+	border-radius: var(--radius-sm);
+}
+
+/* Display settings of the side panel. Widths that point at a problem stay visible. */
+.flow-canvas--no-bus-widths .port:not(.port--mismatch, .port--unconnected) .port__bits {
+	display: none;
+}
+
+.flow-canvas--port-names-hidden .port__name,
+.flow-canvas--port-names-hover .react-flow__node:not(:hover, .selected) .port__name {
+	display: none;
+}
+
+.port__label--east {
+	left: 10px;
+	transform: translateY(-50%);
+	text-align: left;
+}
+
+.port__label--west {
+	right: 10px;
+	transform: translateY(-50%);
+	text-align: right;
+}
+
+.port__label--south {
+	top: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	text-align: center;
+}
+
+.port__label--north {
+	top: auto;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	text-align: center;
+}
+
+/*
+ * Generic node chrome shared by every component. The outline is drawn inside the box instead of a
+ * border, which would move the ports 2px inwards: this way ports sit on the edges of the box, whose
+ * corners and size are multiples of the grid.
+ */
+.schematic {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	color: var(--node-ink);
+	background: var(--node-fill);
+	outline: var(--stroke) solid var(--node-stroke);
+	outline-offset: calc(-1 * var(--stroke));
+	border-radius: var(--radius-md);
+	line-height: 1.2;
+	transition:
+		outline-color var(--duration) var(--ease),
+		box-shadow var(--duration) var(--ease);
+}
+
+.react-flow__node.selected .schematic,
+.schematic.schematic--selected {
+	outline-color: var(--color-blueprint);
+	box-shadow: 0 0 0 3px var(--color-blueprint-soft);
+}
+
+.schematic--control {
+	outline-color: var(--color-signal);
+}
+
+.schematic--ellipse {
+	border-radius: 50%;
+}
+
+.schematic--pill {
+	border-radius: var(--radius-pill);
+}
+
+.schematic__label {
+	padding: var(--space-2);
+	font-weight: 500;
+}
+
+.schematic--label-top {
+	align-items: flex-start;
+}
+
+.schematic--label-bottom {
+	align-items: flex-end;
+}
+
+/* Shapes drawn as SVG (ALU, logic gates) have no box. */
+.schematic-svg {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--node-ink);
+}
+
+.schematic-svg svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.schematic-svg .shape {
+	fill: var(--node-fill);
+	stroke: var(--node-stroke);
+	stroke-width: var(--stroke);
+	vector-effect: non-scaling-stroke;
+	transition: stroke var(--duration) var(--ease);
+}
+
+.schematic-svg .shape-line {
+	fill: none;
+	stroke: var(--node-stroke);
+	stroke-width: var(--stroke);
+	vector-effect: non-scaling-stroke;
+}
+
+.react-flow__node.selected .schematic-svg .shape,
+.react-flow__node.selected .schematic-svg .shape-line {
+	stroke: var(--color-blueprint);
+}
+
+.schematic-svg__label {
+	position: relative;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+/* Labels outside a component sit beside their wire, never across it. */
+.port__label--bus .port__bits {
+	margin-inline-start: 0;
+}
+
+.port__label--bus.port__label--east,
+.port__label--bus.port__label--west {
+	transform: translateY(calc(-100% - 1px));
+}
+
+.port__label--outside.port__label--north,
+.port__label--outside.port__label--south {
+	left: 9px;
+	transform: none;
+}

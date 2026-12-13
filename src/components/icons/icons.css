@@ -1,0 +1,21 @@
+.icon {
+	flex: none;
+}
+
+.icon__body {
+	fill: var(--icon-fill, transparent);
+	transition: fill var(--duration) var(--ease);
+}
+
+/* Data parts are tinted blue and control parts are orange, as on the canvas. */
+.icon .icon__data {
+	fill: color-mix(in srgb, var(--color-blueprint) 30%, transparent);
+}
+
+.icon .icon__signal {
+	stroke: var(--color-signal);
+}
+
+.icon .icon__signal-fill {
+	fill: color-mix(in srgb, var(--color-signal) 35%, transparent);
+}

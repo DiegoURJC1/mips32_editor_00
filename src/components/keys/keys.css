@@ -1,0 +1,62 @@
+/*
+ * Keycaps, shared by the Help dialog and the user guides (docs/guide). Colors fall back to the
+ * light theme when the editor tokens are not loaded.
+ */
+.keycap {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	min-width: 1.9em;
+	height: 1.9em;
+	padding: 0 0.45em;
+	justify-content: center;
+	font-family: var(--font-sans, inherit);
+	font-size: 0.8em;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	vertical-align: middle;
+	color: var(--color-ink, #14213d);
+	background: var(--color-surface, #ffffff);
+	border: 1px solid var(--color-line-strong, #8fa6e3);
+	border-bottom-width: 3px;
+	border-radius: 5px;
+}
+
+.keycap--mouse {
+	font-weight: 500;
+	background: var(--color-surface-sunken, #eef3ff);
+	border-color: var(--color-line, #bccbf2);
+	border-bottom-width: 1px;
+	border-radius: 999px;
+	padding: 0 0.55em 0 0.35em;
+}
+
+.keycap__icon {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.key-combos {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3em;
+}
+
+.key-combos__combo {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+}
+
+.key-combos__plus,
+.key-combos__join {
+	font-size: 0.8em;
+	color: var(--color-ink-muted, #51608a);
+}
+
+/* The comma sits right after the previous combination. */
+.key-combos__join--comma {
+	margin-inline-start: -0.2em;
+}

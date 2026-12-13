@@ -1,0 +1,117 @@
+/*
+ * Show/hide button of the side panels, placed in the editor (which is positioned). Hidden panel: a
+ * floating button with the look of the canvas toolbar, 15px from the corner like React Flow's panels.
+ * Shown panel: a tab that continues the panel past its edge, with no border on the panel's side.
+ * Both states slide with the panel, over the same duration.
+ */
+.panel-tab {
+	--panel-tab-size: 34px;
+	--panel-tab-inset: 15px;
+	position: absolute;
+	z-index: 21;
+	display: grid;
+	place-items: center;
+	width: var(--panel-tab-size);
+	height: var(--panel-tab-size);
+	padding: 0;
+	color: var(--color-ink);
+	background: var(--color-surface);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	transition:
+		top var(--panel-duration) var(--ease),
+		left var(--panel-duration) var(--ease),
+		right var(--panel-duration) var(--ease),
+		border-radius var(--panel-duration) var(--ease),
+		color 120ms var(--ease),
+		background-color 120ms var(--ease);
+}
+
+.panel-tab svg {
+	width: 16px;
+	height: 16px;
+}
+
+.panel-tab:hover {
+	color: var(--color-blueprint);
+}
+
+.panel-tab:not(.panel-tab--open):hover {
+	background: var(--color-surface-sunken);
+}
+
+.panel-tab:focus-visible {
+	outline: 2px solid var(--color-blueprint);
+	outline-offset: 2px;
+}
+
+/* The side panel's tab sits in the top left corner of the canvas. */
+.panel-tab--start {
+	top: var(--panel-tab-inset);
+	left: var(--panel-tab-inset);
+}
+
+/* The open tab covers the panel's border, so panel and tab read as one piece. */
+.panel-tab--start.panel-tab--open {
+	left: calc(var(--panel-extent, var(--sidebar-width)) - 1px);
+	border-left-width: 0;
+	border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+/* The inspector's tab sits below the canvas toolbar (34px tall), in the top right corner. */
+.panel-tab--end {
+	top: calc(var(--panel-tab-inset) + var(--panel-tab-size) + var(--space-2));
+	right: var(--panel-tab-inset);
+}
+
+.panel-tab--end.panel-tab--open {
+	right: calc(var(--panel-extent, var(--inspector-width)) - 1px);
+	border-right-width: 0;
+	border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+/* The arrow of the icon points where the panel will go: in while it is open, out while closed. */
+.panel-tab .icon__panel-arrow {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: transform var(--panel-duration) var(--ease);
+}
+
+.panel-tab:not(.panel-tab--open) .icon__panel-arrow {
+	transform: scaleX(-1);
+}
+
+/*
+ * Panels float over narrow canvases and never take more than the width minus 48px (see app.css). The
+ * open side panel's tab goes one row down, below the canvas toolbar, which the panel then reaches.
+ */
+@media (max-width: 820px) {
+	.panel-tab--start.panel-tab--open {
+		--panel-extent: min(var(--sidebar-width), 100% - 48px);
+		top: calc(var(--panel-tab-inset) + var(--panel-tab-size) + var(--space-2));
+	}
+
+	.panel-tab--end.panel-tab--open {
+		--panel-extent: min(var(--inspector-width), 100% - 48px);
+	}
+}
+
+/* The inspector's tab appears with the selection, as the inspector does. */
+.panel-tab--end {
+	animation: panel-tab-in 160ms var(--ease);
+}
+
+@keyframes panel-tab-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.panel-tab,
+	.panel-tab .icon__panel-arrow {
+		transition: none;
+		animation: none;
+	}
+}

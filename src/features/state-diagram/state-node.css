@@ -1,0 +1,39 @@
+.state-node {
+	flex-direction: column;
+	gap: var(--space-1);
+	/* The height comes from stateNodeHeight(), so the bottom port stays on the grid. */
+	padding: 0 var(--space-3);
+	border-radius: 28px;
+}
+
+.state-node__number {
+	position: absolute;
+	top: -12px;
+	left: -12px;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	font-weight: 700;
+	font-size: var(--text-sm);
+	color: var(--color-on-blueprint);
+	background: var(--color-blueprint);
+	border-radius: 50%;
+	box-shadow: 0 0 0 3px var(--canvas-paper);
+}
+
+.state-node__outputs {
+	list-style: none;
+	font-size: var(--text-xs);
+	line-height: 15px; /* STATE_LINE_HEIGHT */
+	text-align: left;
+}
+
+.state-node__output--incomplete {
+	color: var(--color-fault);
+	font-weight: 600;
+}
+
+.state-node__empty {
+	color: var(--color-ink-muted);
+}
